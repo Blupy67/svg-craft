@@ -192,7 +192,12 @@ try {
 }
 foreach ($item in $list) {
     $r = $done | Where-Object Name -EQ $item.Name
-    if ($r.Problem) { "FAIL  $($item.Name)"; "      $(($r.Problem -split '\r?\n' | Select-Object -First 4) -join ' ')" } else { "ok    $($item.Name)" }
+    if (-not $r) { $r = @{ Problem = 'the check did not finish' } }
+    if ($r.Problem) {
+        $reason = (($r.Problem -split '\r?\n' | Select-Object -First 4) -join ' ')
+        "FAIL  $($item.Name)"; "      $reason"
+        if ($env:GITHUB_ACTIONS) { "::error title=$($item.Name -replace '[:,]', ' ')::$($reason.Replace('%', '%25'))" }   # shown on the run's page without signing in
+    } else { "ok    $($item.Name)" }
 }
 $failed = @($done | Where-Object Problem).Count
 "$($list.Count - $failed) of $($list.Count) checks passed"
