@@ -1,0 +1,23 @@
+# Portable Node.js runtime: downloaded by setup.ps1, never committed
+node-v*-win-x64/
+
+# npm packages: restored from svg-tools/package-lock.json by setup.ps1
+node_modules/
+
+# Renders made by render-svg and render-resvg: PNG sheets and their HTML pages
+*.png
+*.png.html
+
+# Downloads and scratch output
+*.zip
+*.tgz
+*.tmp
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

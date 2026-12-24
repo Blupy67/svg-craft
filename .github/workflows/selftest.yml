@@ -1,0 +1,20 @@
+name: self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install svg-craft into a temporary folder
+        shell: pwsh
+        run: ./setup.ps1 -Target "$env:RUNNER_TEMP\claude"
+
+      - name: Run the self-test
+        shell: pwsh
+        run: pwsh -NoProfile -File "$env:RUNNER_TEMP\claude\svg-tools\selftest.ps1"
